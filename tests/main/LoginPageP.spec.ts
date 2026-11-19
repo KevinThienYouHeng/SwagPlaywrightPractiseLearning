@@ -3,8 +3,23 @@ import { LoginPage } from '../../pages/LoginPage';
 import { InventoryPage } from '../../pages/InventoryPage';
 import { BasePage } from '../../pages/Basepage';
 import { test } from '../../pages/index';
+import sauceData from '../../data/saucedemo.json'
 
 //test.describe.configure({mode: 'parallel'});
+
+function getSauceUser(username: string) {
+    const user = sauceData.user.find(
+        user => user.username === username
+    );
+
+    if (!user) {
+        throw new Error(
+        `User "${username}" was not found in data/saucedemo.json`
+        );
+    }
+
+    return user;
+}
 
 //Below are hardcoded tests
 test('@smoke Verify Login page', async ({ basePage, loginPage, page, context}) => {
@@ -19,8 +34,10 @@ test('@smoke Verify Login page', async ({ basePage, loginPage, page, context}) =
 
 test('@smoke Verify fast Login page', async ({ basePage, loginPage, page}) => {
     
+    const user = getSauceUser('standard_user');
+    
     await loginPage.goToLoginPage();
-    await loginPage.fastlogin('standard_user', 'secret_sauce');
+    await loginPage.fastlogin(user.username, user.password);
     await loginPage.verifyLoginSuccess();
     await page.close();
 })

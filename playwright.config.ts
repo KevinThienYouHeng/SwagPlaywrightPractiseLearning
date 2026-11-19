@@ -3,7 +3,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 
 const mainTests = '**/main/*.spec.ts';
-const experimentTests = '**/experiments/*.spec.ts';
+const experimentTests = [
+  '**/experiments/*.spec.ts',
+  '**/experiments/*.spec.mts',
+];
 
 export default defineConfig({
   testDir: './tests',
