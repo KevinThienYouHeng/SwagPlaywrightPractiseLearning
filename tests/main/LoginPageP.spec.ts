@@ -196,7 +196,7 @@ test('@smoke different user two tabs', async ({browser}) => {
     {username: 'error_user', password: 'secret_sauce'}, 
 ].forEach(({username, password}) => {
     
-    test(`Different users - ${username}`, async({loginPage, page}) => {
+    test.fixme(`Different users - ${username}`, async({loginPage, page}) => {
 
         await loginPage.goToLoginPage();
 
@@ -213,6 +213,55 @@ test('@smoke different user two tabs', async ({browser}) => {
         
     });
 });
+
+//Parameterized test for different users
+const loginCases = [
+  {
+    username: 'standard_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'problem_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'performance_glitch_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'visual_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'error_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'locked_out_user',
+    password: 'secret_sauce',
+    expected: 'locked'
+  }
+];
+
+for(const user of loginCases){
+    test(`Login with ${user.username}`, async ({ loginPage }) => {
+    await loginPage.goToLoginPage();
+    await loginPage.login(user.username, user.password);
+
+    if (user.expected === 'success') {
+      await loginPage.verifyLoginSuccess();
+    } else {
+      await loginPage.verifyErrorMessage(
+        'Epic sadface: Sorry, this user has been locked out.'
+      );
+    }
+  });
+}
 
 test('@smoke Visual test', async ({ loginPage, page }) => {
     await loginPage.visualLoginPageCheck();

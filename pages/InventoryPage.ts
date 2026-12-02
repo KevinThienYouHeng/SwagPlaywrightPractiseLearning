@@ -6,6 +6,7 @@ export class InventoryPage {
     readonly page: Page;
     readonly inventoryItems: Locator;
     readonly addToCartButton: Locator;
+    readonly detailAddToCartButton: Locator;
     readonly cartBadgeLink: Locator;
     readonly cartBadge: Locator;
     readonly burgerButton: Locator;
@@ -32,11 +33,13 @@ export class InventoryPage {
         this.title = page.getByText('Swag Labs');
         this.inventoryItems = page.locator('.inventory_item');
         this.addToCartButton = page.locator('button', { hasText: 'Add to cart' });
+        this.detailAddToCartButton = page.locator('.inventory_details').getByRole('button', { name: 'Add to cart', exact: true });
         this.cartBadgeLink = page.locator('[data-test="shopping-cart-link"]');
         this.cartBadge = page.locator('.shopping_cart_badge');
         this.burgerButton = page.getByRole('button', { name: 'Open Menu' });
         this.productSortContainer = page.locator('.product_sort_container');
-        this.twitterIcon = page.getByRole('link', { name: 'Twitter' });
+        //this.twitterIcon = page.getByRole('link', { name: 'Twitter' });
+        this.twitterIcon = page.locator('[data-test="social-x"]');
         this.facebookIcon = page.getByRole('link', { name: 'Facebook' });
         this.linkedinIcon = page.getByRole('link', { name: 'Linkedin' });
         this.logoutButton = page.locator('[data-test="logout-sidebar-link"]');
@@ -57,7 +60,8 @@ export class InventoryPage {
         const product = this.inventoryItems.locator('.inventory_item_name', { hasText: productName });
         await expect(product).toBeVisible();
         await product.click();
-        await this.addToCartButton.click();
+        await this.detailAddToCartButton.click();
+        await this.backProduct.click();
     }
 
     async addProductFromInventoryPage(productName: string): Promise<void> {
@@ -176,6 +180,8 @@ export class InventoryPage {
             .sort((a, b) => a.localeCompare(b))
             .reverse();
 
+        console.log(`Actual names: ${actualNames.join(', ')}`);
+        console.log(`Expected names: ${expectedNames.join(', ')}`);
         expect(actualNames).toEqual(expectedNames);
     }
 
@@ -354,7 +360,8 @@ export class InventoryPage {
                 .click();
                 //await this.waitForPageLoad();
                 console.log(`Navigated to detail page: ${productName}`);
-                await this.addToCartButton.click();
+                await expect(this.detailAddToCartButton).toBeVisible();
+                await this.detailAddToCartButton.click();
                 console.log(`Added to cart from detail page: ${productName}`);
                 await expect(this.removeButton).toBeVisible();
                 await this.backProduct.click();
@@ -394,7 +401,7 @@ export class InventoryPage {
                 .click();
                 //await this.waitForPageLoad();
                 console.log(`Navigated to detail page: ${productName}`);
-                await this.addToCartButton.click();
+                await this.detailAddToCartButton.click();
                 console.log(`Added to cart from detail page: ${productName}`);
                 await expect(this.removeButton).toBeVisible();
                 await this.backProduct.click();
@@ -714,7 +721,7 @@ export class InventoryPage {
         const product = this.inventoryItems.locator('.inventory_item_name', { hasText: productName });
         await product.click();
         for(let i = 0; i < numberTimes ; i++){
-            await this.addToCartButton.click();
+            await this.detailAddToCartButton.click();
             await this.removeButton.click();
         }
         await this.backProduct.click();

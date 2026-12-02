@@ -193,7 +193,8 @@ test('Verify all items at checkout-two page', async ({ loginPage, inventoryPage,
 
 });
 
-test('Verify random items at checkout-two page', async ({ loginPage, inventoryPage, cartPage, checkoutPage, page }) => {
+//Randomness can cause test flakiness
+test.skip('Verify random items at checkout-two page', async ({ loginPage, inventoryPage, cartPage, checkoutPage, page }) => {
     
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');

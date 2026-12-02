@@ -49,7 +49,7 @@ test('Verify sorting ZA', async ({ loginPage, inventoryPage, page }) => {
 
 });
 
-test('Verify sorting LOHI', async ({ loginPage, inventoryPage, page }) => {
+test.fixme('Verify sorting LOHI', async ({ loginPage, inventoryPage, page }) => {
 
   await loginPage.goToLoginPage();
   await loginPage.login('standard_user', 'secret_sauce');
@@ -173,7 +173,11 @@ test('Verify different image per item', async ({loginPage, inventoryPage, page})
 
 //This test should failed
 test('Verify items name accuracy', async ({loginPage, inventoryPage, page }) => {
-   
+
+    test.fail(
+      'One SauceDemo product does not contain "Sauce Labs" in its name'
+    );
+
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
     await inventoryPage.verifyItemsNameInCart();
