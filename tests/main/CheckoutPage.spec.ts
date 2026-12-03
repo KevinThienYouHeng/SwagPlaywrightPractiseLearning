@@ -180,6 +180,7 @@ test('Verify all items at checkout-two page', async ({ loginPage, inventoryPage,
 
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.verifyLoginSuccess();
     await inventoryPage.addMultiplyItemToCart();
     await inventoryPage.goToCartPage();
     await cartPage.proceedToCheckout();

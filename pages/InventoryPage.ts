@@ -223,7 +223,9 @@ export class InventoryPage {
         expect(actualPrices).toEqual(expectedPrices);
     }
 
-    async addMultiplyItemToCart(){
+    async addMultiplyItemToCart(): Promise<void>{
+
+        await this.verifyInventoryPageTwo();
         
         const productCount = await this.inventoryItems.count();
 
@@ -326,7 +328,7 @@ export class InventoryPage {
         const item = this.inventoryItems;
         const product = item.locator('.inventory_item_name').first();
         await product.click();
-        await this.addToCartButton.click();
+        await this.detailAddToCartButton.click();
         await this.backProduct.click();
     }
 
@@ -335,39 +337,41 @@ export class InventoryPage {
         const item = this.inventoryItems;
         const product = item.locator('.inventory_item_img').first();
         await product.click();
-        await this.addToCartButton.click();
+        await this.detailAddToCartButton.click();
         await this.backProduct.click();
     }
 
     async addItemToCartFromDetailPage(){
-            const productNameLocator = this.inventoryItems.locator('.inventory_item_name');
-            const productCount = await productNameLocator.count();
-            const productNames: string[] = [];
 
-            for (let i = 0; i < productCount; i++) {
-                const name = await productNameLocator.nth(i).textContent();
-                productNames.push(name ?? '');
-            }
+        await this.verifyInventoryPageTwo();
+        const productNameLocator = this.inventoryItems.locator('.inventory_item_name');
+        const productCount = await productNameLocator.count();
+        const productNames: string[] = [];
 
-            console.log(`Total products to add: ${productCount}`);
-            console.log(`Products: ${productNames.join(', ')}`);
+        for (let i = 0; i < productCount; i++) {
+            const name = await productNameLocator.nth(i).textContent();
+            productNames.push(name ?? '');
+        }
 
-            for(let i = 0; i < productNames.length; i++){
-                
-                const productName = productNames[i];
-                await this.inventoryItems
-                .locator('.inventory_item_name', { hasText: productName })
-                .click();
-                //await this.waitForPageLoad();
-                console.log(`Navigated to detail page: ${productName}`);
-                await expect(this.detailAddToCartButton).toBeVisible();
-                await this.detailAddToCartButton.click();
-                console.log(`Added to cart from detail page: ${productName}`);
-                await expect(this.removeButton).toBeVisible();
-                await this.backProduct.click();
-                console.log(`Returned to inventory. Item ${i + 1}/${productNames.length} done`);
+        console.log(`Total products to add: ${productCount}`);
+        console.log(`Products: ${productNames.join(', ')}`);
 
-            }
+        for(let i = 0; i < productNames.length; i++){
+            
+            const productName = productNames[i];
+            await this.inventoryItems
+            .locator('.inventory_item_name', { hasText: productName })
+            .click();
+            //await this.waitForPageLoad();
+            console.log(`Navigated to detail page: ${productName}`);
+            await expect(this.detailAddToCartButton).toBeVisible();
+            await this.detailAddToCartButton.click();
+            console.log(`Added to cart from detail page: ${productName}`);
+            await expect(this.removeButton).toBeVisible();
+            await this.backProduct.click();
+            console.log(`Returned to inventory. Item ${i + 1}/${productNames.length} done`);
+
+        }
 
     }
 
@@ -532,6 +536,39 @@ export class InventoryPage {
 
         console.log('Verified all items image have different src');
     }
+
+    async verifyImageUniqueness(expectedUnique: boolean): Promise<void> {
+        const images = this.inventoryItems.locator('.inventory_item_img img');
+
+        await expect(this.page).toHaveURL(/inventory.html/);
+        await expect(images).toHaveCount(6);
+
+        const sources: string[] = [];
+
+        for (let i = 0; i < await images.count(); i++) {
+            const image = images.nth(i);
+
+            await expect(image).toBeVisible();
+
+            const isLoaded = await image.evaluate((element) => {
+            const img = element as HTMLImageElement;
+            return img.complete && img.naturalWidth > 0;
+            });
+
+            // Every image must load, regardless of the user
+            expect(isLoaded).toBe(true);
+
+            const src = await image.getAttribute('src');
+            expect(src).toBeTruthy();
+
+            sources.push(src!);
+        }
+
+        const uniqueSourceCount = new Set(sources).size;
+        const imagesAreUnique = uniqueSourceCount === sources.length;
+
+        expect(imagesAreUnique).toBe(expectedUnique);
+}
 
     async verifyRemoveButtonVisbilityAfterAddingToCart(): Promise<void> {
 

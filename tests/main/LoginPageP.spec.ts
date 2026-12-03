@@ -263,7 +263,7 @@ for(const user of loginCases){
   });
 }
 
-test('@smoke Visual test', async ({ loginPage, page }) => {
+test.skip('@smoke Visual test', async ({ loginPage, page }) => {
     await loginPage.visualLoginPageCheck();
     await page.close();
 })

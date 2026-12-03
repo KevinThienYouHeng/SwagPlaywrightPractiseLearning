@@ -104,6 +104,7 @@ test('Click on all Product name and add to cart', async ({loginPage, inventoryPa
 
   await loginPage.goToLoginPage();
   await loginPage.login('standard_user', 'secret_sauce');
+  await loginPage.verifyLoginSuccess();
   await inventoryPage.addItemToCartFromDetailPage(); //All Items
   await inventoryPage.verifyCartCount(6);
 
@@ -113,6 +114,7 @@ test('Click on all Product images and add to cart', async ({loginPage, inventory
 
   await loginPage.goToLoginPage();
   await loginPage.login('standard_user', 'secret_sauce');
+  await loginPage.verifyLoginSuccess();
   await inventoryPage.addImgToCartFromDetailPageByImg(); //All Items
   await inventoryPage.verifyCartCount(6);
 
@@ -167,7 +169,8 @@ test('Verify different image per item', async ({loginPage, inventoryPage, page})
   await loginPage.goToLoginPage();
   await loginPage.login('standard_user', 'secret_sauce'); 
   await inventoryPage.interceptImageRequests();
-  await inventoryPage.verifyDifferentImagePerItem();
+  await inventoryPage.verifyImageUniqueness(true);
+  //await inventoryPage.verifyDifferentImagePerItem();
 
 })
 
