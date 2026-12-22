@@ -10,6 +10,9 @@ node_modules/
 tests/LoginPageP.spec.ts-snapshots
 /downloads/
 
+# Local learning example generated for Playwright practice
+/tests/experiments/codex-login-example.spec.ts
+
 # Generated screenshots and visual-test artifacts
 /screenshots/
 /checkout-failed.png

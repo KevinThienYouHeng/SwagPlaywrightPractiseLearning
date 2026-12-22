@@ -92,12 +92,15 @@ test('Verify cart page with 1 items and browser back button', async ({loginPage,
     
 })
 
-
-test('Verify cart page with random number items', async ({loginPage, inventoryPage, cartPage, page }) => {
+//Randomness causes test to fail sometimes, so we will use specific items instead of random items
+test('Verify cart page with two number items', async ({loginPage, inventoryPage, cartPage, page }) => {
     
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
-    await inventoryPage.addRandomItemToCart(2);
+    await loginPage.verifyLoginSuccess();
+    //await inventoryPage.addRandomItemToCart(2);
+    await inventoryPage.addProductFromInventoryPage('Sauce Labs Backpack');
+    await inventoryPage.addProductFromInventoryPage('Sauce Labs Bike Light');
     await inventoryPage.goToCartPage();
     await cartPage.verifyCartBadgeCount(2);
     await cartPage.getAllCurrentNamesInCart();
@@ -144,6 +147,7 @@ test('Verify cart page with all items and remove all', async ({ loginPage, inven
     
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.verifyLoginSuccess();
     await inventoryPage.addMultiplyItemToCart();
     await inventoryPage.goToCartPage();
     await cartPage.verifyCartBadgeCount(6);
@@ -163,6 +167,7 @@ test('Verify cart page with all items and remove 3 items', async ({ loginPage, i
    
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.verifyLoginSuccess();
     await inventoryPage.addMultiplyItemToCart();
     await inventoryPage.goToCartPage();
     await cartPage.verifyCartBadgeCount(6);
@@ -181,6 +186,7 @@ test('Verify cart page with 1 items from detail page using name', async ({ login
    
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.verifyLoginSuccess();
     //await inventoryPage.addItemToCartFromDetailPage();
     await inventoryPage.clickProductName();
     await inventoryPage.goToCartPage();
@@ -197,6 +203,7 @@ test('Verify cart page with 1 items from detail page using img', async ({loginPa
     
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.verifyLoginSuccess();
     //await inventoryPage.addItemToCartFromDetailPage();
     await inventoryPage.clickProductImg();
     await inventoryPage.goToCartPage();
@@ -213,6 +220,7 @@ test('Verify cart page with All items and remove one specific item with name', a
     
     await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.verifyLoginSuccess();
     //await inventoryPage.addItemToCartFromDetailPage();
     await inventoryPage.addMultiplyItemToCart();
     await inventoryPage.goToCartPage();

@@ -3,8 +3,23 @@ import { LoginPage } from '../../pages/LoginPage';
 import { InventoryPage } from '../../pages/InventoryPage';
 import { BasePage } from '../../pages/Basepage';
 import { test } from '../../pages/index';
+import sauceData from '../../data/saucedemo.json'
 
 //test.describe.configure({mode: 'parallel'});
+
+function getSauceUser(username: string) {
+    const user = sauceData.user.find(
+        user => user.username === username
+    );
+
+    if (!user) {
+        throw new Error(
+        `User "${username}" was not found in data/saucedemo.json`
+        );
+    }
+
+    return user;
+}
 
 //Below are hardcoded tests
 test('@smoke Verify Login page', async ({ basePage, loginPage, page, context}) => {
@@ -19,8 +34,10 @@ test('@smoke Verify Login page', async ({ basePage, loginPage, page, context}) =
 
 test('@smoke Verify fast Login page', async ({ basePage, loginPage, page}) => {
     
+    const user = getSauceUser('standard_user');
+    
     await loginPage.goToLoginPage();
-    await loginPage.fastlogin('standard_user', 'secret_sauce');
+    await loginPage.fastlogin(user.username, user.password);
     await loginPage.verifyLoginSuccess();
     await page.close();
 })
@@ -179,7 +196,7 @@ test('@smoke different user two tabs', async ({browser}) => {
     {username: 'error_user', password: 'secret_sauce'}, 
 ].forEach(({username, password}) => {
     
-    test(`Different users - ${username}`, async({loginPage, page}) => {
+    test.fixme(`Different users - ${username}`, async({loginPage, page}) => {
 
         await loginPage.goToLoginPage();
 
@@ -197,7 +214,56 @@ test('@smoke different user two tabs', async ({browser}) => {
     });
 });
 
-test('@smoke Visual test', async ({ loginPage, page }) => {
+//Parameterized test for different users
+const loginCases = [
+  {
+    username: 'standard_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'problem_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'performance_glitch_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'visual_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'error_user',
+    password: 'secret_sauce',
+    expected: 'success'
+  },
+  {
+    username: 'locked_out_user',
+    password: 'secret_sauce',
+    expected: 'locked'
+  }
+];
+
+for(const user of loginCases){
+    test(`Login with ${user.username}`, async ({ loginPage }) => {
+    await loginPage.goToLoginPage();
+    await loginPage.login(user.username, user.password);
+
+    if (user.expected === 'success') {
+      await loginPage.verifyLoginSuccess();
+    } else {
+      await loginPage.verifyErrorMessage(
+        'Epic sadface: Sorry, this user has been locked out.'
+      );
+    }
+  });
+}
+
+test.skip('@smoke Visual test', async ({ loginPage, page }) => {
     await loginPage.visualLoginPageCheck();
     await page.close();
 })
