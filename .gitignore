@@ -9,6 +9,7 @@ node_modules/
 .playwright-cli/
 tests/LoginPageP.spec.ts-snapshots
 /downloads/
+debug.log
 
 # Local learning example generated for Playwright practice
 /tests/experiments/codex-login-example.spec.ts

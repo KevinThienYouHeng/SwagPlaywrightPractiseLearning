@@ -1,5 +1,5 @@
 import { setWorldConstructor, World, IWorldOptions } from '@cucumber/cucumber';
-import { Browser, BrowserContext, Page, chromium } from 'playwright';
+import { Browser, BrowserContext, Page, chromium } from '@playwright/test';
 
 export class SwagWorld extends World {
   browser!: Browser; //The ! tells TypeScript "trust me, this will be set before use."
