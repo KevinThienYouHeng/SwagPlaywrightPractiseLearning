@@ -46,6 +46,11 @@ The following refactors and fixes have been completed during the learning proces
 - Renamed product methods to distinguish inventory-page addition from detail-page addition.
 - Renamed the generic page-load timing helper to `logDuration` and kept performance timing separate from normal UI synchronization.
 - Removed some unnecessary manual `page.close()` calls from fixture-based tests.
+- Consolidated the dependable login coverage in `tests/main/LoginPageP.spec.ts` around a parameterized login test for `standard_user`, `problem_user`, and `locked_out_user`.
+- Updated `data/saucedemo.json` so real SauceDemo accounts remain in `user` and invalid-input scenarios are stored separately in `negativeLoginCases`.
+- Updated the missing-username, missing-password, and missing-both-credentials tests to read their input and expected error messages from `negativeLoginCases`.
+- Moved login experiments such as multi-browser, multi-tab, visual, performance, endpoint, fast-login, API, CSS, and AI experiments into `tests/experiments/LoginPage.experiment.spec.ts`.
+- Removed the moved login experiments from the main login spec so the default main project does not discover them.
 
 Some of these improvements are partial. Remaining `try/catch` blocks, commented-out code, random experiments, and page-object cleanup should be reviewed before considering the related roadmap items complete.
 
@@ -64,6 +69,8 @@ The following work has been completed or started since the original roadmap was 
 - Added the future plan to create a dedicated `playwright.experiments.config.ts`.
 - Reviewed the unhappy-path `try/catch` blocks conceptually; deliberate diagnostic examples remain for later re-evaluation.
 - Chosen the next improvement: replace random behavior in dependable main tests with deterministic, named products while preserving random and stress tests as experiments.
+- Reviewed and improved the login-page organization: core login outcomes are in the main suite, while technology and multi-context experiments are opt-in.
+- Verified the login changes with `npx tsc --noEmit` and Playwright test discovery for both the main and experiments projects.
 
 The current folder move is still an in-progress working-tree change. Preserve the user’s relocation work and do not restore deleted files from the old locations without confirmation.
 
@@ -208,6 +215,13 @@ available with `npx playwright test` when the variable is not set.
 - Add focused npm scripts for core, browser, mobile, API, database, and experimental tests.
 - Add formatting and linting when the core test structure is stable.
 - Keep this file updated as the project evolves.
+
+Login-page follow-up items:
+
+- Decide which login cases truly belong in the smoke workflow; keep smoke coverage small and critical.
+- Move or strengthen the `performance_glitch_user` and `visual_user` tests so they measure performance or perform visual assertions instead of only checking successful navigation.
+- Replace remaining hardcoded invalid-login credentials with named data where that improves readability.
+- Remove obsolete or duplicated login helper methods after confirming no experiment still uses them.
 
 ## First implementation sequence
 
