@@ -23,10 +23,26 @@
         {
             "username" : "visual_user",
             "password" : "secret_sauce"
+        }
+    ],
+    "negativeLoginCases" : [
+        {
+            "name" : "missing_username",
+            "username" : "",
+            "password" : "secret_sauce",
+            "expectedError" : "Epic sadface: Username is required"
         },
         {
+            "name" : "missing_password",
+            "username" : "standard_user",
+            "password" : "",
+            "expectedError" : "Epic sadface: Password is required"
+        },
+        {
+            "name" : "missing_username_and_password",
             "username" : "",
-            "password" : ""
+            "password" : "",
+            "expectedError" : "Epic sadface: Username is required"
         }
     ]
 }
