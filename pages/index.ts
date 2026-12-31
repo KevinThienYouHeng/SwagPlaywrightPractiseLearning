@@ -1,6 +1,7 @@
 //Fixture in this file
 import { test as base} from '@playwright/test';
 import { LoginPage } from './LoginPage';
+import { LoginPageExperiments } from './LoginPageExperiments';
 import { InventoryPage } from './InventoryPage';
 import { CartPage } from './CartPage';
 import { Checkout } from './CheckoutPage';
@@ -9,6 +10,7 @@ import { MobileLoginPage } from './MobileLoginPage';
 
 type MyFixtures = {
     loginPage: LoginPage;
+    loginPageExperiments: LoginPageExperiments;
     inventoryPage: InventoryPage;
     cartPage: CartPage;
     mobileLoginPage: MobileLoginPage;
@@ -27,6 +29,10 @@ export const test = base.extend<MyFixtures>({
     loginPage: async ({ page}, use) => {
         const loginPage = new LoginPage(page);
         await use(loginPage);
+    },
+    loginPageExperiments: async ({ page}, use) => {
+        const loginPageExperiments = new LoginPageExperiments(page);
+        await use(loginPageExperiments);
     },
     inventoryPage: async ({ page}, use) => {
         const inventoryPage = new InventoryPage(page);

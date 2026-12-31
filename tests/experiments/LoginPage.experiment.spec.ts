@@ -110,18 +110,18 @@ for (const user of loginCases) {
   });
 }
 
-test.skip('@smoke Visual test', async ({ loginPage }) => {
-  await loginPage.visualLoginPageCheck();
-});
+// test.skip('@smoke Visual test', async ({ loginPageExperiments }) => {
+//   await loginPageExperiments.visualLoginPageCheck();
+// });
 
 test.skip('@smoke Performance test', async ({ loginPage, basePage }) => {
   await loginPage.goToLoginPage();
   await basePage.loadPerformanceMetrics();
 });
 
-test.skip('@smoke Endpoint test', async ({ loginPage }) => {
-  await loginPage.goToLoginPageEndPoint();
-});
+// test.skip('@smoke Endpoint test', async ({ loginPageExperiments }) => {
+//   await loginPageExperiments.goToLoginPageEndPoint();
+// });
 
 test.describe.parallel('Measure Test', () => {
   test.beforeAll(async () => {
@@ -135,8 +135,8 @@ test.describe.parallel('Measure Test', () => {
     await loginPage.goToLoginPage();
   });
 
-  test.skip('EndPoint describe Test', async ({ loginPage }) => {
-    const endpoint = await loginPage.goToLoginPageEndPoint();
+  test.skip('EndPoint describe Test', async ({ loginPageExperiments }) => {
+    const endpoint = await loginPageExperiments.goToLoginPageEndPoint();
     console.log(endpoint);
   });
 });
@@ -156,12 +156,12 @@ test.skip('@smoke Verify Login page', async ({ basePage, loginPage }) => {
   await basePage.findIframes();
 });
 
-test.skip('@smoke Verify fast Login page', async ({ loginPage }) => {
+test.skip('@smoke Verify fast Login page', async ({ loginPageExperiments }) => {
   const user = getSauceUser('standard_user');
 
-  await loginPage.goToLoginPage();
-  await loginPage.fastlogin(user.username, user.password);
-  await loginPage.verifyLoginSuccess();
+  await loginPageExperiments.goToLoginPage();
+  await loginPageExperiments.fastLogin(user.username, user.password);
+  await loginPageExperiments.verifyLoginSuccess();
 });
 
 test.skip('@smoke Dark mode CSS inject Login page', async ({ basePage, loginPage }) => {

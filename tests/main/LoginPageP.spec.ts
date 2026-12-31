@@ -59,7 +59,7 @@ for (const loginCase of loginCases) {
   });
 }
 
-test('@smoke Login Page with no username', async ({ loginPage }) => {
+test('Login Page with no username', async ({ loginPage }) => {
     const loginCase = getNegativeLoginCase('missing_username');
 
     await loginPage.goToLoginPage();
@@ -67,7 +67,7 @@ test('@smoke Login Page with no username', async ({ loginPage }) => {
     await loginPage.verifyErrorMessage(loginCase.expectedError);
 })
 
-test('@smoke Login Page with no password', async ({ loginPage }) => {
+test('Login Page with no password', async ({ loginPage }) => {
     const loginCase = getNegativeLoginCase('missing_password');
 
     await loginPage.goToLoginPage();
@@ -75,7 +75,7 @@ test('@smoke Login Page with no password', async ({ loginPage }) => {
     await loginPage.verifyErrorMessage(loginCase.expectedError);
 })
 
-test('@smoke Login Page with no username and no password', async ({loginPage}) => {
+test('Login Page with no username and no password', async ({loginPage}) => {
     const loginCase = getNegativeLoginCase('missing_username_and_password');
 
     await loginPage.goToLoginPage();
@@ -83,14 +83,14 @@ test('@smoke Login Page with no username and no password', async ({loginPage}) =
     await loginPage.verifyErrorMessage(loginCase.expectedError);
 })
 
-test('@smoke Login Page with invalid credentials', async ({ loginPage }) => {
+test('Login Page with invalid credentials', async ({ loginPage }) => {
 
     await loginPage.goToLoginPage();
     await loginPage.login('Max', 'Lestappen');
     await loginPage.verifyErrorMessage('Epic sadface: Username and password do not match any user in this service');
 })
 
-test('Login Page with username performance_glitch_user', async ({loginPage }) => {
+test('@special-user Login Page with username performance_glitch_user can log in', async ({loginPage }) => {
     
     const user = getSauceUser('performance_glitch_user');
     await loginPage.goToLoginPage();
@@ -98,7 +98,7 @@ test('Login Page with username performance_glitch_user', async ({loginPage }) =>
     await loginPage.verifyLoginSuccess();
 })
 
-test('Login Page with visual_user', async ({ loginPage}) => {
+test('@special-user Login Page with visual_user can log in', async ({ loginPage}) => {
     
     const user = getSauceUser('visual_user');
     await loginPage.goToLoginPage();

@@ -8,7 +8,6 @@ export class LoginPage extends BasePage {
     readonly loginButton: Locator;
     readonly errorMessage: Locator;
     readonly errorCloseButton: Locator;
-    //readonly page: Page;
 
     constructor(page: Page) {
         super(page);
@@ -18,37 +17,12 @@ export class LoginPage extends BasePage {
         this.errorMessage = page.locator('[data-test="error"]');
         this.errorCloseButton = page.locator('[data-test="error-button"]');
     }
-
-    async goToLoginPageOnlyUrl() : Promise<void> {
-        
-        await this.navigate('https://www.saucedemo.com/');
-
-    }
+   
     async goToLoginPage() : Promise<void> {
         
         await this.navigate('https://www.saucedemo.com/');
         await expect(this.username).toBeVisible();
     
-    }
-
-    async goToLoginPagePerformance() : Promise<void> {
-        
-        const performanceTime = performance.now();
-
-        await this.navigate('https://www.saucedemo.com/');
-
-        await this.pageLoadPerformance(performanceTime);
-        //await this.takeScreenshot('login-page.png');
-    }
-
-    async goToLoginPageEndPoint() : Promise<number> {
-        
-        return this.measureEndpointPerformance('https://www.saucedemo.com/');
-    }
-
-    async visualLoginPageCheck(): Promise<void>{
-        await this.goToLoginPage();
-        await expect(this.page).toHaveScreenshot('login-page.png');
     }
 
     async login(username: string, password: string) : Promise<void> {
@@ -59,48 +33,21 @@ export class LoginPage extends BasePage {
         
     }
 
-    //This function is call injection
-    async fastlogin(username: string, password: string) : Promise<void> {
-        const startTime = Date.now();
-        
-        await this.username.evaluate((el: HTMLInputElement, val) => {
-        const nativeInputValueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-        if (nativeInputValueSetter) {
-            nativeInputValueSetter.call(el, val);
-        } else {
-            el.value = val;
-        }
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-        }, username);
-
-        // 2. Inject Password using React-safe native setter
-        await this.password.evaluate((el: HTMLInputElement, val) => {
-        const nativeInputValueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-        if (nativeInputValueSetter) {
-            nativeInputValueSetter.call(el, val);
-        } else {
-            el.value = val;
-        }
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-        }, password);
-                            
-        await this.loginButton.click();
-        await this.logDuration(startTime);
-    }
-    
-
     //Message must be exactly the same if not the test will fail
     //For future, maybe we can make it more flexible way to verify the error message
     async verifyErrorMessage(expectedMessage: string): Promise<void> {
         await expect(this.errorMessage).toBeVisible();
         await expect(this.errorMessage).toHaveText(expectedMessage);
         console.log(`Error message verifired: ${expectedMessage}`);
+    }
+
+    async closeErrorMessage(): Promise<void> {
         await this.errorCloseButton.click();
     }
 
     async verifyLoginSuccess(): Promise<void> {
-        await expect(this.page).toHaveURL(/.*inventory.html/, {timeout: 5000});
-        console.log('Login successful, max verstappen');
+        await expect(this.page).toHaveURL(/.*inventory.html/);
+        console.log('Login successful');
     }
 
     async clickLoginButton(): Promise<void> {

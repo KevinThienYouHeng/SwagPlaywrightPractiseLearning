@@ -225,7 +225,7 @@ test('Standard user with emulate network (normal)', async ({ basePage, loginPage
 test('Standard user with emulate performance network (2g)', async ({ basePage, loginPage, inventoryPage, page }) => {
    
     await basePage.emulateNetwork('2g');
-    await loginPage.goToLoginPagePerformance();
+    await loginPage.goToLoginPage();
     await loginPage.login('standard_user', 'secret_sauce');
 
 })

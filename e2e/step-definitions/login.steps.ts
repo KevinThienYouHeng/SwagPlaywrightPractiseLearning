@@ -8,7 +8,7 @@ import { LoginPage } from '../../pages/LoginPage';
 
 Given('I am on the login page', async function (this: SwagWorld) {
   const loginPage = new LoginPage(this.page);
-  await loginPage.goToLoginPageOnlyUrl();
+  await loginPage.goToLoginPage();
 });
 
 When('I enter username {string}', async function (this: SwagWorld, username: string) {

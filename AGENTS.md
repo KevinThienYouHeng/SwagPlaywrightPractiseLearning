@@ -51,6 +51,10 @@ The following refactors and fixes have been completed during the learning proces
 - Updated the missing-username, missing-password, and missing-both-credentials tests to read their input and expected error messages from `negativeLoginCases`.
 - Moved login experiments such as multi-browser, multi-tab, visual, performance, endpoint, fast-login, API, CSS, and AI experiments into `tests/experiments/LoginPage.experiment.spec.ts`.
 - Removed the moved login experiments from the main login spec so the default main project does not discover them.
+- Created `pages/LoginPageExperiments.ts` for experimental login helpers such as fast login injection, endpoint timing, visual snapshots, and navigation performance measurements.
+- Removed those experimental helpers from `pages/LoginPage.ts`, leaving the core login page object focused on normal navigation, form submission, login assertions, and error handling.
+- Added the `loginPageExperiments` fixture in `pages/index.ts` and updated the experiment spec to use it.
+- Fixed stale method references after the login-page cleanup, including `fastlogin` to `fastLogin` and the removed `goToLoginPageOnlyUrl` call in the Cucumber step.
 
 Some of these improvements are partial. Remaining `try/catch` blocks, commented-out code, random experiments, and page-object cleanup should be reviewed before considering the related roadmap items complete.
 
@@ -71,6 +75,7 @@ The following work has been completed or started since the original roadmap was 
 - Chosen the next improvement: replace random behavior in dependable main tests with deterministic, named products while preserving random and stress tests as experiments.
 - Reviewed and improved the login-page organization: core login outcomes are in the main suite, while technology and multi-context experiments are opt-in.
 - Verified the login changes with `npx tsc --noEmit` and Playwright test discovery for both the main and experiments projects.
+- Verified the `LoginPageExperiments` separation with `npx tsc --noEmit`; the experiments project discovers the new helper-backed tests when `RUN_EXPERIMENTS=true`.
 
 The current folder move is still an in-progress working-tree change. Preserve the user’s relocation work and do not restore deleted files from the old locations without confirmation.
 
@@ -221,7 +226,7 @@ Login-page follow-up items:
 - Decide which login cases truly belong in the smoke workflow; keep smoke coverage small and critical.
 - Move or strengthen the `performance_glitch_user` and `visual_user` tests so they measure performance or perform visual assertions instead of only checking successful navigation.
 - Replace remaining hardcoded invalid-login credentials with named data where that improves readability.
-- Remove obsolete or duplicated login helper methods after confirming no experiment still uses them.
+- Review the remaining login helper names, comments, and error-message assertion/cleanup responsibilities.
 
 ## First implementation sequence
 
